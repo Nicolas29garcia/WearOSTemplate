@@ -10,14 +10,13 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-<<<<<<< HEAD
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:theme="@android:style/Theme.DeviceDefault">
 
         <!-- Tela Principal -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -26,30 +25,26 @@
 
         </activity>
 
-        <!-- Tela Perfil -->
+        <!-- Tela Perfil (Sua versão local) -->
         <activity
             android:name=".MainActivity2"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
-=======
-        android:theme="@android:style/Theme.DeviceDefault">
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <!-- Tela Perfil (Versão da branch realtime-database) -->
         <activity
             android:name=".presentation.PerfilActivity"
             android:exported="false"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
->>>>>>> upstream/realtime-database
 
         <uses-library
             android:name="com.google.android.wearable"
             android:required="true" />
-<<<<<<< HEAD
 
-=======
         <!--
                Set to true if your app is Standalone, that is, it does not require the handheld
                app to run.
         -->
->>>>>>> upstream/realtime-database
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="true" />

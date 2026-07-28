@@ -1,53 +1,31 @@
-/* While this template provides a good starting point for using Wear Compose, you can always
- * take a look at https://github.com/android/wear-os-samples/tree/main/ComposeStarter to find the
- * most up to date changes to the libraries and their usages.
- */
+        private fun salvarCorrida(distanciaKm: Double, tempoSegundos: Long) {
+            // 1. Pega a instância do Firebase e cria uma referência para "corridas"
+            val database = FirebaseDatabase.getInstance()
+            val corridasRef = database.getReference("corridas")
 
-package com.ifpr.wearostemplate.presentation
+            // 2. Gera uma chave (ID) única para esta nova corrida
+            val corridaId = corridasRef.push().key
 
-import android.content.Intent
-import android.os.Bundle
-import android.widget.Button
-import android.widget.Toast
-import androidx.activity.ComponentActivity
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.google.firebase.database.FirebaseDatabase
-import com.ifpr.wearostemplate.R
-import com.ifpr.wearostemplate.presentation.baseclasses.Corrida
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+            if (corridaId != null) {
+                // 3. Pega a data e hora atual
+                val dataAtual = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+                // 4. Cria o objeto da sua data class
+                val novaCorrida = Corrida(
+                    id = corridaId,
+                    distancia = distanciaKm,
+                    tempo = tempoSegundos,
+                    data = dataAtual
+                )
 
-        super.onCreate(savedInstanceState)
-
-        setTheme(android.R.style.Theme_DeviceDefault)
-
-        setContentView(R.layout.activity_main)
-
-        val buttonPerfil = findViewById<Button>(R.id.btnPerfil)
-        buttonPerfil.setOnClickListener{
-            val intent = Intent(baseContext, PerfilActivity::class.java)
-            startActivity(intent)
+                // 5. Salva no banco de dados usando o ID gerado
+                corridasRef.child(corridaId).setValue(novaCorrida)
+                    .addOnSuccessListener {
+                        // Se você quiser garantir que salvou antes de mostrar a mensagem,
+                        // pode colocar o Toast de sucesso aqui dentro!
+                    }
+                    .addOnFailureListener { error ->
+                        Toast.makeText(this, "Erro ao salvar: ${error.message}", Toast.LENGTH_SHORT).show()
+                    }
+            }
         }
-
-        val btnStop = findViewById<Button>(R.id.btnStop)
-        btnStop.setOnClickListener {
-            val distanciaKm = 2.5
-            val tempoSegundos = 900L
-            salvarCorrida(distanciaKm, tempoSegundos)
-            Toast.makeText(this, "Corrida salva!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun salvarCorrida(distanciaKm: Double, tempoSegundos:
-    Long) {
-
-    }
-
-
-}
-
