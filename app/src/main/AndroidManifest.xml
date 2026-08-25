@@ -1,54 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- ===================================================== -->
+    <!-- LOCALIZAÇÃO / GPS                                     -->
+    <!-- ===================================================== -->
 
-    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+
+    <!-- ===================================================== -->
+    <!-- SENSOR CARDÍACO                                       -->
+    <!-- ===================================================== -->
+
+    <!-- Android até API 35 -->
+    <uses-permission
+        android:name="android.permission.BODY_SENSORS" />
+
+    <!-- Android 16 / API 36+ -->
+    <uses-permission
+        android:name="android.permission.health.READ_HEART_RATE" />
+
+
+    <!-- ===================================================== -->
+    <!-- RELÓGIO NÃO DEVE DORMIR DURANTE A CORRIDA            -->
+    <!-- ===================================================== -->
+
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK" />
+
+
+    <!-- ===================================================== -->
+    <!-- WEAR OS                                               -->
+    <!-- ===================================================== -->
+
+    <uses-feature
+        android:name="android.hardware.type.watch"
+        android:required="true" />
+
+
+    <!-- ===================================================== -->
+    <!-- APLICAÇÃO                                              -->
+    <!-- ===================================================== -->
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/Theme.WearOSTemplate">
 
-        <!-- Tela Principal -->
+        <!-- ================================================= -->
+        <!-- TELA DE PERFIL                                    -->
+        <!-- ================================================= -->
+
+        <activity
+            android:name=".MainActivity2"
+            android:exported="false" />
+
+        <!-- ================================================= -->
+        <!-- TELA PRINCIPAL                                    -->
+        <!-- ================================================= -->
+
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            android:exported="true">
 
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
             </intent-filter>
 
         </activity>
 
-        <!-- Tela Perfil (Sua versão local) -->
-        <activity
-            android:name=".MainActivity2"
-            android:exported="false"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
-
-        <!-- Tela Perfil (Versão da branch realtime-database) -->
-        <activity
-            android:name=".presentation.PerfilActivity"
-            android:exported="false"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
-
-        <uses-library
-            android:name="com.google.android.wearable"
-            android:required="true" />
-
-        <!--
-               Set to true if your app is Standalone, that is, it does not require the handheld
-               app to run.
-        -->
-        <meta-data
-            android:name="com.google.android.wearable.standalone"
-            android:value="true" />
-
     </application>
 
 </manifest>
+
